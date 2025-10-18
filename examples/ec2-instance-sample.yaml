@@ -1,0 +1,21 @@
+apiVersion: compute.cloud.com/v1
+kind: EC2Instance
+metadata:
+  name: ec2-instance-sample
+  namespace: default
+spec:
+  instanceName: "my-first-operator-instance"
+  instanceType: "t2.micro"
+  amiId: "ami-0c55b159cbfafe1f0"
+  sshKey: "my-aws-keypair"
+  subnet: "subnet-1523739"
+  storage:
+    size: 8 # Size in GiB
+    type: "gp3" # Volume type (e.g., gp2, gp3, io1)
+  additionalStorage:
+    - size: 20
+      type: "gp3"
+  tags:
+    environment: "development"
+    project: "operator-tutorial"
+    managed-by: "ec2-operator"
